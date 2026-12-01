@@ -1,0 +1,48 @@
+--Create dimension table for customers
+
+CREATE TABLE dim_customer AS
+SELECT
+    customer_id,
+    country,
+    age
+FROM staging.customers;
+
+---Create dimension table for policies
+
+CREATE TABLE dim_policy AS
+SELECT
+    policy_id,
+    customer_id,
+    policy_type,
+    premium
+FROM staging.policies;
+
+---Create dimension table for claims
+CREATE TABLE fact_claims AS
+SELECT
+    claim_id,
+    policy_id,
+    claim_amount,
+    status
+FROM staging.claims;
+
+--create dimension table for agents
+CREATE TABLE dim_agent AS
+SELECT
+    agent_id,
+    branch,
+    rating
+FROM staging.agents;
+
+--fact table for payments
+CREATE  TABLE fact_payments AS
+SELECT
+    payment_id,
+    policy_id,
+    amount,
+    method
+FROM staging.payments;
+
+
+DESCRIBE 
+select * from fact_payments limit 10;

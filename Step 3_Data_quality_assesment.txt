@@ -1,0 +1,85 @@
+--duplicate records check for primary keys in staging tables
+SELECT customer_id, COUNT(*) AS occurrences
+FROM staging.customers
+GROUP BY customer_id
+HAVING COUNT(*) > 1;
+
+SELECT policy_id, COUNT(*) AS occurrences
+FROM staging.policies
+GROUP BY policy_id
+HAVING COUNT(*) > 1;
+
+SELECT claim_id, COUNT(*) AS occurrences
+FROM staging.claims
+GROUP BY claim_id
+HAVING COUNT(*) > 1;
+
+SELECT payment_id, COUNT(*) AS occurrences
+FROM staging.payments
+GROUP BY payment_id
+HAVING COUNT(*) > 1;
+
+SELECT agent_id, COUNT(*) AS occurrences
+FROM staging.agents
+GROUP BY agent_id
+HAVING COUNT(*) > 1;
+
+--Null values check
+SELECT
+    COUNT(*) AS total_records,
+    COUNT(*) FILTER (WHERE customer_id IS NULL) AS null_customer_ids,
+    COUNT(*) FILTER (WHERE country IS NULL) AS null_countries,
+    COUNT(*) FILTER (WHERE age IS NULL) AS null_ages
+FROM staging.customers;
+
+SELECT
+    COUNT(*) AS total_records,
+    COUNT(*) FILTER (WHERE policy_id IS NULL) AS null_policy_ids,
+    COUNT(*) FILTER (WHERE customer_id IS NULL) AS null_customer_ids,
+    COUNT(*) FILTER (WHERE policy_type IS NULL) AS null_policy_types,
+    COUNT(*) FILTER (WHERE premium IS NULL) AS null_premiums
+FROM staging.policies;
+
+--Invalid customer age check
+SELECT *
+FROM staging.customers
+WHERE age < 18
+   OR age > 100
+   OR age IS NULL;
+
+   --Invalid financial amounts check
+   SELECT *
+FROM staging.policies
+WHERE premium <= 0
+   OR premium IS NULL;
+
+SELECT *
+FROM staging.claims
+WHERE claim_amount <= 0
+   OR claim_amount IS NULL;
+
+SELECT *
+FROM staging.payments
+WHERE amount <= 0
+   OR amount IS NULL;
+
+   --Ophan policies check
+   SELECT p.*
+FROM staging.policies p
+LEFT JOIN staging.customers c
+    ON p.customer_id = c.customer_id
+WHERE c.customer_id IS NULL;
+
+--Orphan claims check
+SELECT c.*
+FROM staging.claims c
+LEFT JOIN staging.policies p
+    ON c.policy_id = p.policy_id
+WHERE p.policy_id IS NULL;
+
+--Orphan payments check
+SELECT pay.*
+FROM staging.payments pay
+LEFT JOIN staging.policies p
+    ON pay.policy_id = p.policy_id
+WHERE p.policy_id IS NULL;
