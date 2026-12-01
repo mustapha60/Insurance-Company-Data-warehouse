@@ -2,6 +2,7 @@
 ![image alt](https://github.com/mustapha60/Insurance-Company-Data-warehouse/blob/main/WhatsApp%20Image%202026-11-27%20at%2016.27.25.jpeg?raw=true)
 
 Insurance Data Engineering Project
+
 📖 Overview
 
 This project demonstrates the design and implementation of a modern insurance data platform that transforms raw insurance data into analytics-ready datasets. The solution integrates policy, customer, claims, and agent data through automated ETL pipelines and stores them in a dimensional data warehouse to support reporting, risk analysis, and business intelligence.
