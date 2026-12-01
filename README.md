@@ -21,7 +21,7 @@ Creating a single source of truth
 Enabling faster reporting and analytics
 Supporting data-driven decision-making
 🏗️ Architecture
-Plain Text
+
 Source Systems
 │
 ├── Customers
@@ -29,7 +29,8 @@ Source Systems
 ├── Claims
 ├── Agents
 └── Payments
-│
+
+
 ▼
 Data Ingestion
 │
