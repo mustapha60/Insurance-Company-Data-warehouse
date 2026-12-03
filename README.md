@@ -86,6 +86,7 @@ Load
 Populate dimension tables.
 Load fact tables.
 Validate data quality.
+
 📈 Key Insights Enabled
 
 The platform enables analysis of:
@@ -104,7 +105,7 @@ Null value validation
 Duplicate detection
 Referential integrity checks
 Data type validation
-Business rule validation
+Business rule validation.
 
 🚀 Project Outcomes
 
@@ -112,4 +113,4 @@ Built a scalable insurance data warehouse
 Implemented automated ETL workflows
 Improved data consistency and reliability
 Delivered analytics-ready datasets
-Enabled business reporting and KPI tracking
+Enabled business reporting and KPI tracking.
