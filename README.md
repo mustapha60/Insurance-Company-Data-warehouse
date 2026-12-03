@@ -63,6 +63,7 @@ Fact Tables
 Table	Description
 FactClaims	Claims transactions and metrics
 FactPremiums	Premium payment information
+
 ⚙️ Technologies Used
 SQL
 DuckDB / MotherDuck
