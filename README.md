@@ -105,7 +105,9 @@ Duplicate detection
 Referential integrity checks
 Data type validation
 Business rule validation
+
 🚀 Project Outcomes
+
 Built a scalable insurance data warehouse
 Implemented automated ETL workflows
 Improved data consistency and reliability
