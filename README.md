@@ -20,6 +20,7 @@ Improving data quality and consistency
 Creating a single source of truth
 Enabling faster reporting and analytics
 Supporting data-driven decision-making
+
 🏗️ Architecture
 
 Source Systems
