@@ -66,11 +66,16 @@ FactPremiums	Premium payment information
 
 ⚙️ Technologies Used
 
-SQL,
-DuckDB / MotherDuck,
-Git & GitHub,
-Data Warehouse Modelling,
-ETL/ELT Pipelines.
+SQL
+
+DuckDB / MotherDuck
+
+Git & GitHub
+
+Data Warehouse Modelling
+
+ETL/ELT Pipelines
+
 
 🔄 ETL Process
 
