@@ -65,12 +65,15 @@ FactClaims	Claims transactions and metrics
 FactPremiums	Premium payment information
 
 ⚙️ Technologies Used
-SQL
-DuckDB / MotherDuck
-Git & GitHub
-Data Warehouse Modelling
-ETL/ELT Pipelines
+
+SQL,
+DuckDB / MotherDuck,
+Git & GitHub,
+Data Warehouse Modelling,
+ETL/ELT Pipelines.
+
 🔄 ETL Process
+
 Extract
 Load raw insurance datasets from source systems.
 Transform
